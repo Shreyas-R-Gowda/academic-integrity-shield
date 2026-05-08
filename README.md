@@ -145,6 +145,10 @@ Latest verified report artifact included in this repo:
 output/integrity_report_2026-05-07T10-36-10.docx
 ```
 
+## Demo Video
+
+[Watch the demo videos on Google Drive](https://drive.google.com/drive/u/0/folders/1qj7y4xGOnSae4hB6SxLCMZ5FcNCcKiwt)
+
 ## Report Preview
 
 The generated report is structured for faculty review:
