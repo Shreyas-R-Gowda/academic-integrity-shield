@@ -1,0 +1,24 @@
+The Impact of Social Media on Mental Health in Adolescents
+
+Introduction
+
+Social media platforms have become central to the daily lives of adolescents worldwide. With over 3.5 billion active social media users globally, understanding the psychological effects of these platforms is more important than ever before. This essay examines the relationship between social media use and mental health outcomes in adolescents, drawing on empirical research from the past decade.
+
+The correlation between social media use and poor mental health outcomes has been documented across multiple large-scale studies. Twenge et al. (2018) analysed data from 500,000 adolescents in the United States and found that those who spent five or more hours daily on social media were 66% more likely to have at least one risk factor for suicide compared to those who spent no time on social media. This finding represents a significant public health concern that demands urgent attention from policymakers, educators, and mental health professionals.
+
+Main Body
+
+One of the primary mechanisms through which social media affects mental health is social comparison. Platforms such as Instagram and TikTok are designed to maximise engagement through curated content that overwhelmingly presents idealised versions of users' lives. When adolescents compare their authentic daily experiences to the highlight reels of peers and influencers, the result is often diminished self-esteem and increased depressive symptoms.
+
+Furthermore, the addictive design features of social media platforms, including infinite scroll, variable reward schedules, and notification systems, exploit the same dopaminergic pathways as slot machines. This is not accidental: former employees of major social media companies have testified that engagement maximisation was an explicit design objective, often at the expense of user wellbeing. Sean Parker, founding president of Facebook, publicly acknowledged in 2017 that the platform was designed to consume as much of users' time and attention as possible.
+
+Social media also affects sleep quality through screen-induced melatonin suppression and the psychological stimulation of late-night scrolling. Poor sleep in adolescents is independently associated with depression, anxiety, and reduced academic performance.
+
+Conclusion
+
+The evidence suggests that social media, as currently designed, poses meaningful risks to adolescent mental health, particularly for girls. Regulatory intervention — including age verification requirements, algorithmic transparency mandates, and restrictions on engagement-maximising design features — represents the most proportionate response. Individual behaviour change advice, while well-intentioned, places the burden of responsibility in the wrong place.
+
+References
+
+Twenge, J.M. et al. (2018). Increases in Depressive Symptoms, Suicide-Related Outcomes, and Suicide Rates Among U.S. Adolescents After 2010. Clinical Psychological Science.
+Haidt, J. & Allen, N. (2020). Scrutinising the effects of digital technology on mental health. Nature.

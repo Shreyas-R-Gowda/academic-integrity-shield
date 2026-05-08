@@ -1,0 +1,22 @@
+{
+  "name": "academic-integrity-shield",
+  "version": "1.0.0",
+  "description": "AI-powered academic plagiarism and integrity detection system using Groq API",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "demo": "node main.js --demo",
+    "test": "node main.js --demo --no-email"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.14",
+    "openai": "^6.35.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

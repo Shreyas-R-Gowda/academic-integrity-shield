@@ -1,0 +1,13 @@
+node_modules/
+.env
+.DS_Store
+uploads/
+__pycache__/
+*.pyc
+
+data/ram/*
+!data/ram/.gitkeep
+
+output/*
+!output/.gitkeep
+!output/integrity_report_2026-05-07T10-36-10.docx

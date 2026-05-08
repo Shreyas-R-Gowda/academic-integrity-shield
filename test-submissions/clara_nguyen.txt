@@ -1,0 +1,33 @@
+Universal Basic Income: Evidence from Pilot Studies
+
+I want to start with something that surprised me when I first read it. The Stockton SEED pilot — which gave 125 randomly selected residents $500 per month for two years — found that full-time employment among recipients increased, not decreased. That ran against my intuition. I had assumed, as many do, that guaranteed income would reduce the incentive to work.
+
+The Stockton result is one node in a growing body of pilot evidence on Universal Basic Income (UBI). This essay surveys three programmes — Stockton (USA), GiveDirectly (Kenya), and Finland's 2017–2018 experiment — to assess what the evidence actually shows about labour market effects, mental health outcomes, and administrative efficiency.
+
+Labour Market Effects
+
+The Finland experiment, which gave 2,000 unemployed recipients €560 per month for two years, produced a modest but statistically significant increase in employment days compared to the control group. Critically, recipients reported significantly higher wellbeing, trust in institutions, and confidence in future employment prospects. The employment effect was small; the psychological effect was large.
+
+GiveDirectly's long-run transfers in rural Kenya show that cash transfers to poor households increase local economic activity beyond the direct recipients — a multiplier effect estimated at $2.60 for every $1 transferred. This suggests UBI-style programmes may stimulate local economies rather than simply redistributing consumption.
+
+Mental Health Outcomes
+
+Across all three pilots, mental health improvements were consistent and significant. In Stockton, anxiety and depression scores improved substantially among recipients. In Finland, the effect on confidence and life satisfaction was the strongest measured outcome. These findings matter because mental health is both intrinsically valuable and economically costly — the WHO estimates depression costs the global economy $1 trillion annually in lost productivity.
+
+Administrative Efficiency
+
+Traditional welfare systems in the US involve means-testing, bureaucratic eligibility determination, and high administrative overhead — sometimes consuming 30–40 cents of every programme dollar. UBI, by design, eliminates means-testing. The administrative cost per recipient in Stockton was dramatically lower than comparable conditional benefit programmes.
+
+Limitations
+
+Pilots cannot resolve the macro-level question: what happens when UBI is implemented universally, at scale, and funded through taxation that affects the whole economy? Local pilots insulate recipients from the inflationary and labour market equilibrium effects that national implementation would produce. The evidence is promising but not conclusive.
+
+Conclusion
+
+The pilot evidence on UBI is more positive than critics anticipated and more limited than advocates claim. The strongest case is for mental health benefits and administrative efficiency. The labour market debate remains genuinely open.
+
+References
+
+West, S. et al. (2021). Preliminary Analysis: SEED's First Year. Stockton Economic Empowerment Demonstration.
+Kangas, O. et al. (2020). The Basic Income Experiment 2017–2018 in Finland. Ministry of Social Affairs and Health.
+Egger, D. et al. (2022). Targeting ultra-poor households in Honduras and Peru. Science Advances.

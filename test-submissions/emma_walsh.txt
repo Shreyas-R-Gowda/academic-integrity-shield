@@ -1,0 +1,29 @@
+Antibiotic Resistance: A Tragedy of the Commons
+
+The last time I took antibiotics was for a sinus infection I probably did not need them for. My doctor prescribed them anyway, partly because I expected a prescription and partly because a four-day course of amoxicillin carries minimal risk for the individual patient. The problem is that this calculation, replicated across millions of consultations, is eroding one of the most important medical achievements in human history.
+
+Antibiotic resistance is a textbook tragedy of the commons. Each individual prescription decision is rational at the patient level — the risk of contributing to resistance is diffuse and future-facing, while the benefit of treatment is immediate and personal. But the collective result of billions of individually rational decisions is the progressive destruction of a shared resource: the effectiveness of antibiotics.
+
+Scale of the Problem
+
+The 2019 Global Antimicrobial Resistance and Use Surveillance System report attributed 1.27 million deaths directly to antibiotic-resistant infections, making it one of the leading causes of death globally. By 2050, projections by the O'Neill Commission estimate this could rise to 10 million annual deaths — exceeding cancer mortality — if current trends continue.
+
+Agricultural Use
+
+What surprised me most in researching this essay was that approximately 70% of medically important antibiotics globally are used in agriculture, primarily as growth promoters rather than to treat disease. This creates a massive, poorly regulated reservoir of selection pressure for resistance. The European Union banned growth-promoting antibiotic use in 2006; the United States finally acted in 2017. Many lower- and middle-income countries have no meaningful regulations.
+
+Structural Failures
+
+The market has largely failed to produce new antibiotics. The development timeline is 10–15 years; the commercial lifespan before resistance emerges can be as short as three years; and stewardship guidelines rightly encourage prescribers to hold new antibiotics in reserve. No investor-driven pharmaceutical company can justify that return profile. Between 2008 and 2012, eighteen large pharmaceutical companies exited antibiotic research.
+
+This requires public solutions: push incentives (research grants, risk-sharing) and pull incentives (guaranteed purchase commitments for approved antibiotics) to decouple developer revenue from volume sold.
+
+Conclusion
+
+Antibiotic resistance is a slow-motion emergency — technically solvable, institutionally neglected, and collectively generated. Its solution requires international coordination, redesigned market incentives, and the political will to constrain individual choices in service of collective welfare.
+
+References
+
+Murray, C.J.L. et al. (2022). Global burden of bacterial antimicrobial resistance in 2019. The Lancet.
+O'Neill, J. (2016). Tackling Drug-Resistant Infections Globally. Review on Antimicrobial Resistance.
+Pew Charitable Trusts (2019). Antibiotics Currently in Global Clinical Development.

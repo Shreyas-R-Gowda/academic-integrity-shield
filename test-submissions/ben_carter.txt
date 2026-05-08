@@ -1,0 +1,29 @@
+Climate Change Adaptation Strategies in Coastal Cities
+
+Introduction
+
+Growing up in a port town, I watched the sea level creep closer to the old harbour wall every decade. It wasn't dramatic — no single storm, no overnight catastrophe — just the slow arithmetic of warming oceans accumulating over years. That personal observation drove my interest in this topic.
+
+Coastal cities face a dual threat from climate change: rising sea levels and the increasing intensity of storm surges. By 2050, the IPCC projects that over one billion people will live in low-elevation coastal zones exposed to hundred-year flood events occurring every decade or less. The question is not whether adaptation is necessary, but which strategies are most cost-effective and equitable.
+
+Hard vs. Soft Infrastructure
+
+Traditional responses to coastal flooding have relied on hard engineering: seawalls, levees, and surge barriers. Rotterdam's Maeslantkering — a massive storm surge barrier — is often cited as an engineering triumph. And it is. But hard infrastructure carries hidden costs: it requires constant maintenance, can create a false sense of security that encourages further development in flood-prone areas, and is essentially inflexible to changing conditions.
+
+Soft infrastructure approaches — managed retreat, restored mangrove belts, and living shorelines — are gaining traction as complements or alternatives. Bangladesh has planted over 200,000 hectares of mangroves along its delta coastline, reducing wave energy by up to seventy percent in protected areas. The economic case is compelling: mangrove restoration costs roughly $1,000 per hectare compared to $10,000–$50,000 per metre for concrete seawalls.
+
+Equity Dimensions
+
+Any honest analysis of coastal adaptation must grapple with who bears the cost. Managed retreat — relocating communities away from flood zones — is technically rational but socially fraught. In Louisiana, the Isle de Jean Charles community, primarily Native American, was relocated after decades of land loss. The process took fifteen years, cost $48 million for just sixty families, and left deep cultural wounds.
+
+Wealthier cities can afford the Rotterdam model. Lower-income communities, both domestically and globally, often cannot. A just adaptation framework must acknowledge this asymmetry and direct resources accordingly.
+
+Conclusion
+
+Coastal adaptation is not a single solution but a portfolio of interventions calibrated to local context, budget, and social conditions. The most durable strategies will combine engineering pragmatism with ecological intelligence — and insist on equity as a design constraint, not an afterthought.
+
+References
+
+IPCC (2021). Sixth Assessment Report — Coastal Systems.
+Spalding, M. et al. (2014). The role of ecosystems in coastal protection. Science.
+Kates, R.W. et al. (2012). Managed retreat revisited. Global Environmental Change.

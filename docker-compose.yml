@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  integrity-shield:
+    build: .
+    container_name: academic-integrity-shield
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
+      - ./data:/app/data
+      - ./test-submissions:/app/test-submissions
+    environment:
+      - NODE_ENV=production
+      - RAM_DIR=/app/data/ram
+      - UPLOADS_DIR=/app/uploads
+      - OUTPUT_DIR=/app/output
+    command: node main.js --watch
+    networks:
+      - shield-net
+
+networks:
+  shield-net:
+    driver: bridge
