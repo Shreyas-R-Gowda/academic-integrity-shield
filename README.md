@@ -1,86 +1,77 @@
 # Academic Integrity Shield
 
-Academic Integrity Shield is an AI-powered academic misconduct analysis system that reviews student submissions, detects suspicious similarity and AI-generated writing patterns, and produces a professor-ready `.docx` integrity report.
+Academic Integrity Shield is an AI-powered academic integrity assistant that reviews a batch of student submissions, detects suspicious similarity and AI-generated writing patterns, and produces a professor-ready `.docx` report.
 
 Built for Samsung PRISM | OpenClaw | Phase 2 Final Submission.
 
-## What It Does
+## Problem Statement
+
+Faculty often receive large batches of assignments and have limited time to inspect plagiarism, AI-assisted rewriting, repeated submission patterns, and metadata anomalies. Traditional plagiarism tools mostly focus on exact overlap and can miss structurally similar or AI-polished work.
+
+Academic Integrity Shield helps educators triage submissions faster by combining similarity checks, AI-writing indicators, metadata signals, and student history into an evidence-backed integrity report. It is designed as a decision-support tool: it flags risk and explains evidence, but the final academic judgment remains with the instructor.
+
+## Key Features
 
 - Ingests `.txt`, `.pdf`, `.docx`, and `.zip` student submissions
 - Compares submissions for verbatim overlap and structural similarity
-- Estimates AI-generation likelihood using writing-style heuristics
-- Checks metadata anomalies such as suspiciously close timestamps
-- Maintains lightweight student history and repeat-offender memory
+- Estimates AI-generation likelihood using writing-style heuristics and LLM reasoning
+- Checks metadata anomalies such as suspiciously close submission timestamps
+- Maintains lightweight student history and repeat-flag memory
 - Generates a formatted `.docx` integrity report for faculty review
-
-This project is designed as a decision-support tool. It surfaces evidence and risk scores, but final academic judgment remains with the instructor.
-
-## OpenClaw Integration
-
-The core system works as a standalone Node.js + Python pipeline, and it has also been packaged as an OpenClaw skill.
-
-OpenClaw skill location:
-
-```text
-~/.openclaw/workspace/skills/integrity-shield/
-```
-
-OpenClaw packaging includes:
-
-- `SKILL.md` for activation rules and I/O contract
-- `skill-entry.js` as the OpenClaw entry point
-- Telegram channel integration through the OpenClaw gateway
-
-For the submission, the most reliable demo path is the packaged OpenClaw skill run locally. Telegram integration is available as an additional channel.
+- Runs as a local CLI and as a packaged OpenClaw skill
 
 ## Architecture
 
-- `main.js` - CLI orchestrator
-- `src/ingest.js` - submission ingestion for TXT, PDF, DOCX, ZIP
-- `src/analyse.js` - LLM-based similarity and AI-generation checks
-- `src/score.js` - risk scoring and metadata anomaly scoring
-- `src/memory.js` - durable file-based memory for fingerprints and history
-- `src/report.js` - report payload preparation and Python handoff
-- `scripts/extract.py` - PDF/DOCX text extraction
-- `scripts/generate_report.py` - `.docx` report generation
-- `src/deliver.js` - optional SMTP email delivery
+```mermaid
+flowchart LR
+    A["Student submissions<br/>TXT, PDF, DOCX, ZIP"] --> B["Ingestion<br/>src/ingest.js"]
+    B --> C["Text extraction<br/>scripts/extract.py"]
+    C --> D["Analysis engine<br/>src/analyse.js"]
+    E["Student memory<br/>data/ram"] --> D
+    D --> F["Risk scoring<br/>src/score.js"]
+    F --> G["Report payload<br/>src/report.js"]
+    G --> H["DOCX generator<br/>scripts/generate_report.py"]
+    H --> I["Integrity report<br/>output/*.docx"]
+    I --> J["Optional delivery<br/>SMTP / OpenClaw channel"]
+```
+
+## How It Works
+
+Each submission receives a `0-100` risk score:
+
+- `0-30`: clean
+- `31-69`: suspicious
+- `70-100`: flagged
+
+Signals considered:
+
+- Verbatim similarity between submissions
+- Structural similarity and shared argument flow
+- AI-generation likelihood
+- Metadata anomalies
+- Prior submission history and repeated flags
 
 ## Tech Stack
 
 - Node.js 22+
-- Groq API via OpenAI-compatible client
+- Groq API through an OpenAI-compatible client
 - Python 3
 - `pdfplumber`
 - `python-docx`
-- OpenClaw
-- Telegram via OpenClaw channel integration
-
-## Risk Scoring
-
-Each submission receives a `0-100` risk score:
-
-- `0-30` -> Clean
-- `31-69` -> Suspicious
-- `70-100` -> Flagged
-
-Signals considered:
-
-- Verbatim similarity
-- Structural similarity
-- AI-generation likelihood
-- Metadata anomalies
-- Prior submission history
+- OpenClaw skill packaging
+- Optional Telegram delivery through the OpenClaw gateway
+- Optional SMTP email delivery
 
 ## Local Setup
 
-### 1. Install dependencies
+Install dependencies:
 
 ```bash
 npm install
 python3 -m pip install -r requirements.txt
 ```
 
-### 2. Configure environment
+Create an environment file:
 
 ```bash
 cp .env.example .env
@@ -97,52 +88,102 @@ RAM_DIR=./data/ram
 
 SMTP values are only required if email delivery is used.
 
-## Run the Project
+## Demo Commands
 
-### Demo with bundled sample submissions
+Run the bundled sample demo:
 
 ```bash
 npm test
 ```
 
-Equivalent:
+Equivalent command:
 
 ```bash
-node main.js --demo --no-email
+node main.js --demo --no-email --assignment "Hackathon Demo"
 ```
 
-### Run on a batch directory
+Run on your own batch directory:
 
 ```bash
 node main.js --batch-dir ./uploads --no-email --assignment "Assignment 1"
 ```
 
-### OpenClaw packaged skill demo
+Run the packaged OpenClaw skill demo:
 
 ```bash
 cd ~/.openclaw/workspace/skills/integrity-shield
 node skill-entry.js --demo --assignment "OpenClaw Demo"
 ```
 
-## Verified Demo Output
+## Sample Output
 
-Latest verified local runs generated reports such as:
+The demo loads the bundled files in `test-submissions/`, analyzes each submission, prints a terminal summary, and writes a Word report to `output/`.
 
-- `output/integrity_report_2026-05-07T10-36-10.docx`
-- `output/integrity_report_2026-05-07T08-47-33.docx`
+Expected terminal shape:
 
-In the bundled demo set, the system consistently flags:
+```text
+[shield] Academic Integrity Shield - Hackathon Demo
+[shield] Processing: ./test-submissions
+[shield] Submissions loaded: Alice Johnson, Ben Carter, Clara Nguyen, ...
+[shield] Fingerprints found in RAM: 9/9
 
-- `Frank Miller`
-- `Grace Lee`
-- `Henry Patel`
+--- INTEGRITY REPORT SUMMARY ---
+✓ Alice Johnson                  Score:  10  [CLEAN]
+⚠ David Okafor                   Score:  47  [SUSPICIOUS]
+✗ Frank Miller                   Score:  83  [FLAGGED]
+✗ Grace Lee                      Score:  78  [FLAGGED]
+✗ Henry Patel                    Score:  81  [FLAGGED]
+--------------------------------
+
+[report] Generated: output/integrity_report_<timestamp>.docx
+[shield] Email skipped (--no-email). Report at: output/integrity_report_<timestamp>.docx
+```
+
+Latest verified report artifact included in this repo:
+
+```text
+output/integrity_report_2026-05-07T10-36-10.docx
+```
+
+## Report Preview
+
+The generated report is structured for faculty review:
+
+| Section | What judges should notice |
+| --- | --- |
+| Cover page | Assignment name, generation timestamp, professional report title |
+| Submission summary | Student, file, risk score, status, and primary concern |
+| Batch statistics | Total clean, suspicious, and flagged submissions |
+| Evidence blocks | Verbatim matches, structural matches, AI-writing indicators, metadata anomalies |
+| Appendix | Raw signal breakdown for auditability |
+
+Demo set behavior consistently flags:
+
+- Frank Miller
+- Grace Lee
+- Henry Patel
+
+## OpenClaw Integration
+
+The core system works as a standalone Node.js + Python pipeline and has also been packaged as an OpenClaw skill.
+
+OpenClaw skill location:
+
+```text
+~/.openclaw/workspace/skills/integrity-shield/
+```
+
+OpenClaw packaging includes:
+
+- `SKILL.md` for activation rules and I/O contract
+- `skill-entry.js` as the OpenClaw entry point
+- Telegram channel integration through the OpenClaw gateway
+
+For the submission, the most reliable demo path is the packaged OpenClaw skill run locally. Telegram integration is available as an additional channel.
 
 ## Telegram Testing Notes
 
-Telegram does not trigger the integrity skill from a plain greeting alone. To activate the skill through OpenClaw, send:
-
-1. files, and
-2. integrity-related intent such as `plagiarism`, `integrity check`, `similarity`, or `AI-generated`
+Telegram does not trigger the integrity skill from a plain greeting alone. To activate the skill through OpenClaw, send files with integrity-related intent such as `plagiarism`, `integrity check`, `similarity`, or `AI-generated`.
 
 Example caption:
 
@@ -152,14 +193,13 @@ Run a plagiarism and AI-generated content check for Assignment 1
 
 ## Repository Checklist
 
-This repo is intended to include:
-
 - Source code
 - README
+- Hackathon runbook
 - AI disclosure
-- Presentation
-- Demo video
-- Sample output artifacts
+- Presentation deck
+- Sample submissions
+- Sample output report
 
 ## APK / SDK Note
 
@@ -171,13 +211,7 @@ For Samsung PRISM OpenClaw submission purposes, the relevant packaged artifact i
 ~/.openclaw/workspace/skills/integrity-shield/
 ```
 
-This bundle contains:
-
-- `SKILL.md`
-- `skill-entry.js`
-- supporting `src/` and `scripts/` modules
-
-It is the deployable integration unit used by OpenClaw.
+This bundle contains `SKILL.md`, `skill-entry.js`, and the supporting `src/` and `scripts/` modules.
 
 ## Security
 
@@ -185,12 +219,12 @@ Before making the repository public:
 
 - remove real API keys and bot tokens
 - do not commit `.env`
-- rotate any exposed Groq, OpenRouter, or Telegram secrets
+- rotate any exposed Groq, OpenRouter, Telegram, or SMTP secrets
 
-## Submission Context
+## Submission Positioning
 
 Theme fit: `Productivity Platforms`
 
 Positioning statement:
 
-> An AI-powered academic integrity assistant that analyzes student submissions, detects plagiarism and AI-generated patterns, scores risk, and generates structured integrity reports, packaged as an OpenClaw skill.
+> Academic Integrity Shield is an AI-powered academic integrity assistant that analyzes student submissions, detects plagiarism and AI-generated patterns, scores risk, and generates structured integrity reports, packaged as an OpenClaw skill for educator workflows.
